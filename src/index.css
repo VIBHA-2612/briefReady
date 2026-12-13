@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAFAF7;
+    color: #0B2A5B;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    background-color: #07162E;
+    color: #F1F5F9;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Faint paper grain overlay for #FAFAF7 background */
+.paper-grain {
+  background-color: #FAFAF7;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+.dark .paper-grain {
+  background-color: #07162E;
+  background-image: none;
+}
+
+/* Subtle lined-paper texture for the notepad input card */
+.notepad-lines {
+  background-color: #FFFFFF;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(143, 163, 191, 0.22) 27px,
+    rgba(143, 163, 191, 0.22) 28px
+  );
+  background-position: 0 12px;
+}
+
+.dark .notepad-lines {
+  background-color: #0A1D3D;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(143, 163, 191, 0.14) 27px,
+    rgba(143, 163, 191, 0.14) 28px
+  );
+  background-position: 0 12px;
+}
+
+/* Craft detail: Highlighter-pen underline mark */
+.highlighter-amber {
+  position: relative;
+  display: inline;
+  background: linear-gradient(180deg, transparent 52%, rgba(245, 166, 35, 0.34) 52%, rgba(245, 166, 35, 0.34) 94%, transparent 94%);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.dark .highlighter-amber {
+  background: linear-gradient(180deg, transparent 52%, rgba(245, 166, 35, 0.32) 52%, rgba(245, 166, 35, 0.32) 94%, transparent 94%);
+}
+
+/* Craft detail: Stamped status look */
+.stamp-confirmed {
+  border: 1.5px solid #22C55E;
+  color: #15803D;
+  background-color: rgba(34, 197, 94, 0.08);
+  letter-spacing: 0.04em;
+}
+.dark .stamp-confirmed {
+  color: #4ADE80;
+  background-color: rgba(34, 197, 94, 0.14);
+}
+
+.stamp-unclear {
+  border: 1.5px solid #F5A623;
+  color: #9A5B00;
+  background-color: rgba(245, 166, 35, 0.1);
+  letter-spacing: 0.04em;
+}
+.dark .stamp-unclear {
+  color: #FBBF24;
+  background-color: rgba(245, 166, 35, 0.15);
+}
+
+.stamp-missing {
+  border: 1.5px solid #EF4444;
+  color: #B91C1C;
+  background-color: rgba(239, 68, 68, 0.08);
+  letter-spacing: 0.04em;
+}
+.dark .stamp-missing {
+  color: #F87171;
+  background-color: rgba(239, 68, 68, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0B2A5B !important;
+  }
+  .print-only-container {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+}
